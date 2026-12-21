@@ -128,3 +128,14 @@ This project is at the research and design stage. The problem statements were re
 ## Licence
 
 [MIT](LICENSE). Free for everyone, forever.
+
+## Running the first slice
+
+The first working slice is a static, offline web app (PWA) in English and Hindi. Checklist answers, ramp slope from the phone, a ranked fix list and a printable report. Its logic lives in `js/checks.js` and is covered by tests.
+
+```powershell
+npm test
+npm run serve   # then open http://127.0.0.1:8080
+```
+
+Serve over `localhost` or `127.0.0.1` (not a file path), so the service worker and phone angle sensor work. The thresholds and clause references in `js/checks.js` are defaults that must be confirmed against the Harmonised Guidelines 2021 and NBC 2016 before use.
