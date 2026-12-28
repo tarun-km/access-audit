@@ -1,11 +1,11 @@
 {
   "name": "Access Audit Lite",
   "short_name": "Access Audit",
-  "description": "Free phone-based accessibility self-audit, offline, in English and Hindi.",
-  "start_url": "./index.html",
+  "description": "Check a building for wheelchair access and get an ordered repair list. Works offline.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1f5e3b",
-  "lang": "en",
-  "dir": "ltr"
+  "background_color": "#fafafa",
+  "theme_color": "#111111",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
