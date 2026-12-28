@@ -4,7 +4,7 @@
 
 Part of the **[Open-Source Arena](https://github.com/tarun-km/opensource-arena)**: free, open-source tools that help disabled people live independently. Read [why this exists](ABOUT.md).
 
-Status: **Build**: a real gap remains, and this project designs and builds the answer.
+Status: **MVP on the `mvp-v1` branch**, not yet tested with users. See [the MVP](#the-mvp).
 
 ## At a glance
 
@@ -18,6 +18,57 @@ Status: **Build**: a real gap remains, and this project designs and builds the a
 | India-specific problems | 2 of 5 |
 | Estimated effort for v1 | M (1-3 months) |
 | Problems backed by published sources | 3 of 5 (5 citations) |
+
+## The MVP
+
+Walk through a building with a tape measure and a phone. The app says what is OK, what to fix first, and what size it must be.
+
+| | | |
+|---|---|---|
+| ![Home screen on a phone: "Can everyone get in?" with a drawing of a shop and a ramp](docs/screenshots/home-phone.png) | ![Places to check in a demo shop, with 8 things to fix](docs/screenshots/places-phone.png) | ![Ramp check: 1:5.2 needs fixing, with the ramp and the needed ramp drawn to scale](docs/screenshots/ramp-phone.png) |
+| ![Repair list, starting with the slope of the ramp](docs/screenshots/repairs-phone.png) | ![Which measured gaps a 70 cm wheelchair fits through](docs/screenshots/chair-phone.png) | ![The ramp check in Hindi](docs/screenshots/ramp-hindi-phone.png) |
+
+More screens: [home on a computer](docs/screenshots/home.png), [report](docs/screenshots/report.png), [request letter](docs/screenshots/letter.png), [settings](docs/screenshots/settings-phone.png).
+How we got here: [problem](docs/mvp/01-problem.md), [what already exists](docs/mvp/02-landscape.md), [solution](docs/mvp/03-solution.md).
+
+### Run the MVP
+
+You need Python 3 to run it, and Node.js 20.10 or newer for the tests. There is nothing to install.
+
+```powershell
+git clone -b mvp-v1 https://github.com/tarun-km/access-audit.git
+cd access-audit
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8080>. Two invented example buildings are already there. Do not open `index.html` as a file; browsers block it.
+
+```powershell
+npm test                 # rules, text and data
+npm run check:browser    # real use in headless Chrome, and new screenshots
+```
+
+To try the tilt tool and offline use on a phone, the page must come from an `https://` address.
+
+### What works, what is mock, what is missing
+
+**Works:** checks for 9 kinds of place against section numbers; ramp limits that change with height, and the ramp length you need;
+repair list with "done" marks; wheelchair fit; photos and notes; report to print or save as PDF; share as text; workplace request letter;
+backup file; mm, cm and inches; three text sizes; offline; English and Hindi.
+
+**Mock or draft:**
+
+- The two example buildings are invented.
+- Hindi is a **DRAFT** that no Hindi speaker has reviewed. The letter and repair advice are **DRAFT** too, not checked by a lawyer or an access auditor.
+- How serious a problem is, and how big the job is, are our own judgement. So is the 5 cm of hand room in the wheelchair check.
+
+**Not built yet:** the 2021 numbers, camera measuring, publishing to Access Map, prices, more languages, stairs and signs, and checks for blind and deaf visitors.
+
+**Not tested:** with disabled people, shop owners or access auditors; on a real phone (the tilt sensor was only simulated); with a real screen reader.
+
+> **About the numbers.** They come from the Harmonised Guidelines of **February 2016**, which we read in full text. A **2021 edition has replaced it**, and we
+> could not open an official copy, so the numbers may be out of date. National Building Code references are section headings only.
+> This is a self-check, not a certified audit.
 
 ## Who it is for
 
@@ -58,7 +109,7 @@ Success is measured with real users, not demos:
 
 ## Why people will use it
 
-Professional audits cost thousands of rupees and nothing free and structured exists for India; this is free and instant.
+Professional audits cost money, and this is free and instant. **Correction (December 2026):** an earlier version said nothing free exists for India. APD's Yes To Access app lets citizens rate and map places. We have not yet confirmed whether it also gives owners a measured repair list; see [what already exists](docs/mvp/02-landscape.md).
 
 ## What exists today, and the gap
 
@@ -128,14 +179,3 @@ This project is at the research and design stage. The problem statements were re
 ## Licence
 
 [MIT](LICENSE). Free for everyone, forever.
-
-## Running the first slice
-
-The first working slice is a static, offline web app (PWA) in English and Hindi. Checklist answers, ramp slope from the phone, a ranked fix list and a printable report. Its logic lives in `js/checks.js` and is covered by tests.
-
-```powershell
-npm test
-npm run serve   # then open http://127.0.0.1:8080
-```
-
-Serve over `localhost` or `127.0.0.1` (not a file path), so the service worker and phone angle sensor work. The thresholds and clause references in `js/checks.js` are defaults that must be confirmed against the Harmonised Guidelines 2021 and NBC 2016 before use.

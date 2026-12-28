@@ -50,4 +50,5 @@ read-aloud; stairs, signs, and checks for blind and deaf visitors; publish to Ac
 
 - **No score.** A shop with one 200 mm step can "pass 90%" and still shut everyone out. We show counts, never a percentage.
 - **Harm and effort levels are our judgement**, not from any standard. They live in `js/checks.js`.
+- **A ramp steeper than 1:8, or a gap under 75 cm, counts as "shuts people out"**, also our judgement.
 - **Fit margin** (50 mm for hands) is a rule of thumb, not a standard.
